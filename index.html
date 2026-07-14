@@ -142,6 +142,39 @@
   .band .cap .k{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--cy);text-transform:uppercase}
   .band .cap h3{font-size:clamp(24px,3.4vw,42px);font-weight:700;margin-top:10px;letter-spacing:-.01em}
 
+  /* storyboard -> final progression */
+  .prog{margin-top:48px}
+  .prog-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:26px}
+  .prog-title{font-size:clamp(20px,2.4vw,30px);font-weight:700;letter-spacing:-.01em}
+  .prog-scenes{display:flex;gap:9px;flex-wrap:wrap}
+  .pscene{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);
+    background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 15px;cursor:pointer;transition:color .3s,border-color .3s}
+  .pscene:hover{color:var(--ink);border-color:var(--mut)}
+  .pscene.on{color:var(--cy);border-color:var(--cy)}
+  .prog-track{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:16px;align-items:start}
+  @media(max-width:860px){.prog-track{grid-template-columns:1fr;gap:6px}}
+  .stg{margin:0;position:relative}
+  .stg-img{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#05070c}
+  .stg-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:opacity .4s}
+  .stg figcaption{margin-top:16px;font-size:16px;font-weight:600;display:flex;flex-direction:column}
+  .stg figcaption .sn{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--cy);margin-bottom:8px;text-transform:uppercase}
+  .stg figcaption em{font-style:normal;font-size:13.5px;color:var(--mut);font-weight:400;margin-top:4px;line-height:1.4}
+  .prog-arrow{font-family:var(--mono);color:var(--mut);font-size:20px;align-self:center;padding-top:12%}
+  @media(max-width:860px){.prog-arrow{transform:rotate(90deg);padding:0;margin:12px auto}}
+  .prog-cap{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase;margin-top:28px;text-align:center}
+  .prog-cap #progName{color:var(--ink)}
+  /* pipeline-stage treatments applied to the same scene render */
+  .s-board .stg-img img{filter:grayscale(1) contrast(1.7) brightness(1.18)}
+  .s-board .stg-img::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.65;
+    background:repeating-linear-gradient(48deg, rgba(255,255,255,.07) 0 1px, transparent 1px 6px)}
+  .s-previs .stg-img img{filter:grayscale(.35) sepia(1) hue-rotate(158deg) saturate(3.4) brightness(1.05) contrast(1.08)}
+  .s-previs .stg-img::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(0deg, rgba(63,231,255,.16) 0 1px, transparent 1px 3px),
+      radial-gradient(120% 90% at 50% 40%, rgba(63,231,255,.14), transparent 62%)}
+  .s-live .stg-img{border-color:rgba(63,231,255,.45)}
+  .s-live .stg-img::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(130% 100% at 50% 120%, rgba(5,6,8,.5), transparent 55%)}
+
   /* scope */
   .scope{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);margin-top:48px}
   @media(max-width:720px){.scope{grid-template-columns:1fr;gap:34px}}
@@ -368,10 +401,33 @@
             <li>Co-brand within concerts and activations</li>
             <li>Content designed for the feed as much as the room</li></ul></div>
         </div>
-        <div class="band" data-el>
-          <img src="assets/story-concert.png" alt="Concert and live-stage holograms filling an arena"/>
-          <div class="bscrim"></div>
-          <div class="cap"><div class="k">Storyboard</div><h3>Concert and live-stage holograms</h3></div>
+        <div class="prog" data-el>
+          <div class="prog-top">
+            <h3 class="prog-title">From storyboard to the final result</h3>
+            <div class="prog-scenes" id="progScenes" role="tablist" aria-label="Choose a scene">
+              <button class="pscene on" data-src="assets/story-concert.png" data-name="Concert and live-stage holograms">Concert</button>
+              <button class="pscene" data-src="assets/story-stadium.png" data-name="Stadium spectacle">Stadium</button>
+              <button class="pscene" data-src="assets/story-city.png" data-name="City-scale takeover">City</button>
+              <button class="pscene" data-src="assets/story-athlete.png" data-name="Athlete hologram reveal">Athlete</button>
+            </div>
+          </div>
+          <div class="prog-track">
+            <figure class="stg s-board" data-el>
+              <div class="stg-img"><img class="pimg" src="assets/story-concert.png" alt="Storyboard concept frame"/></div>
+              <figcaption><span class="sn">01 · Storyboard</span>Concept blocked out<em>The idea, framed shot by shot.</em></figcaption>
+            </figure>
+            <div class="prog-arrow" data-el>&rarr;</div>
+            <figure class="stg s-previs" data-el>
+              <div class="stg-img"><img class="pimg" src="assets/story-concert.png" alt="Holographic previsualisation frame"/></div>
+              <figcaption><span class="sn">02 · Previs</span>Hologram takes shape<em>Built and lit inside our engine.</em></figcaption>
+            </figure>
+            <div class="prog-arrow" data-el>&rarr;</div>
+            <figure class="stg s-live" data-el>
+              <div class="stg-img"><img class="pimg" src="assets/story-concert.png" alt="Final live activation"/></div>
+              <figcaption><span class="sn">03 · Live</span>In the room<em>The final activation, on the night.</em></figcaption>
+            </figure>
+          </div>
+          <p class="prog-cap" data-el><span id="progName">Concert and live-stage holograms</span></p>
         </div>
       </div>
     </section>
@@ -545,6 +601,18 @@
     el.addEventListener("mouseleave",()=>{ if(nodeAPI) nodeAPI.hold(null); });
   }
   document.querySelectorAll("[data-morph]").forEach(hoverMorph);
+
+  // storyboard -> final: switch which scene render runs through the pipeline stages
+  const scenes=document.getElementById("progScenes");
+  if(scenes){
+    const imgs=[...document.querySelectorAll(".prog .pimg")], nameEl=document.getElementById("progName");
+    scenes.addEventListener("click",e=>{ const btn=e.target.closest(".pscene"); if(!btn) return;
+      scenes.querySelectorAll(".pscene").forEach(x=>x.classList.toggle("on",x===btn));
+      imgs.forEach(im=>{ im.style.opacity="0"; });
+      setTimeout(()=>{ imgs.forEach(im=>{ im.src=btn.dataset.src; im.style.opacity="1"; });
+        if(nameEl) nameEl.textContent=btn.dataset.name; }, 200);
+    });
+  }
 
   /* ---------- reveal on scroll ---------- */
   if(REDUCED){
