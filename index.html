@@ -155,7 +155,7 @@
   @media(max-width:860px){.prog-track{grid-template-columns:1fr;gap:6px}}
   .stg{margin:0;position:relative}
   .stg-img{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#05070c}
-  .stg-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:opacity .4s}
+  .stg-img img,.stg-img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:opacity .4s}
   .stg figcaption{margin-top:16px;font-size:16px;font-weight:600;display:flex;flex-direction:column}
   .stg figcaption .sn{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--cy);margin-bottom:8px;text-transform:uppercase}
   .stg figcaption em{font-style:normal;font-size:13.5px;color:var(--mut);font-weight:400;margin-top:4px;line-height:1.4}
@@ -172,8 +172,16 @@
     background:repeating-linear-gradient(0deg, rgba(63,231,255,.16) 0 1px, transparent 1px 3px),
       radial-gradient(120% 90% at 50% 40%, rgba(63,231,255,.14), transparent 62%)}
   .s-live .stg-img{border-color:rgba(63,231,255,.45)}
-  .s-live .stg-img::after{content:"";position:absolute;inset:0;pointer-events:none;
+  .s-live .stg-img::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
     background:radial-gradient(130% 100% at 50% 120%, rgba(5,6,8,.5), transparent 55%)}
+
+  /* full-bleed cinematic moment */
+  .fullbleed{position:relative;padding:0;min-height:100vh;overflow:hidden;display:flex;align-items:flex-end}
+  .fbvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .fbscrim{position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(0deg, rgba(5,6,8,.92) 4%, rgba(5,6,8,.25) 48%, rgba(5,6,8,.55) 100%)}
+  .fbtext{position:relative;z-index:2;padding:0 var(--pad) clamp(72px,13vh,150px)}
+  .fbtext h2{max-width:20ch}
 
   /* scope */
   .scope{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);margin-top:48px}
@@ -328,6 +336,16 @@
       </div>
     </section>
 
+    <!-- CINEMATIC MOMENT -->
+    <section id="showreel" class="fullbleed" data-sec="showreel" data-idx="IN THE ROOM">
+      <video class="fbvid" src="story-concert-live.mp4" poster="assets/story-concert.png" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+      <div class="fbscrim"></div>
+      <div class="wrap fbtext">
+        <div class="idx" data-el>Seeing is believing</div>
+        <h2 data-el>When your brand steps <span class="cy">off the screen</span></h2>
+      </div>
+    </section>
+
     <!-- OPTION 01 HOLOGRAM -->
     <section id="hologram" data-sec="hologram" data-idx="OPTION 01 · HOLOGRAM TECHNOLOGY">
       <div class="wrap">
@@ -405,10 +423,10 @@
           <div class="prog-top">
             <h3 class="prog-title">From storyboard to the final result</h3>
             <div class="prog-scenes" id="progScenes" role="tablist" aria-label="Choose a scene">
-              <button class="pscene on" data-src="assets/story-concert.png" data-name="Concert and live-stage holograms">Concert</button>
-              <button class="pscene" data-src="assets/story-stadium.png" data-name="Stadium spectacle">Stadium</button>
-              <button class="pscene" data-src="assets/story-city.png" data-name="City-scale takeover">City</button>
-              <button class="pscene" data-src="assets/story-athlete.png" data-name="Athlete hologram reveal">Athlete</button>
+              <button class="pscene on" data-src="assets/story-concert.png" data-vid="story-concert-live.mp4" data-name="Concert and live-stage holograms">Concert</button>
+              <button class="pscene" data-src="assets/story-stadium.png" data-vid="story-stadium-live.mp4" data-name="Stadium spectacle">Stadium</button>
+              <button class="pscene" data-src="assets/story-city.png" data-vid="story-city-live.mp4" data-name="City-scale takeover">City</button>
+              <button class="pscene" data-src="assets/story-athlete.png" data-vid="story-athlete-live.mp4" data-name="Athlete hologram reveal">Athlete</button>
             </div>
           </div>
           <div class="prog-track">
@@ -423,8 +441,8 @@
             </figure>
             <div class="prog-arrow" data-el>&rarr;</div>
             <figure class="stg s-live" data-el>
-              <div class="stg-img"><img class="pimg" src="assets/story-concert.png" alt="Final live activation"/></div>
-              <figcaption><span class="sn">03 · Live</span>In the room<em>The final activation, on the night.</em></figcaption>
+              <div class="stg-img"><video class="pvid" src="story-concert-live.mp4" poster="assets/story-concert.png" autoplay loop muted playsinline preload="auto"></video></div>
+              <figcaption><span class="sn">03 · Live</span>In the room<em>The final activation, moving, on the night.</em></figcaption>
             </figure>
           </div>
           <p class="prog-cap" data-el><span id="progName">Concert and live-stage holograms</span></p>
@@ -605,11 +623,12 @@
   // storyboard -> final: switch which scene render runs through the pipeline stages
   const scenes=document.getElementById("progScenes");
   if(scenes){
-    const imgs=[...document.querySelectorAll(".prog .pimg")], nameEl=document.getElementById("progName");
+    const imgs=[...document.querySelectorAll(".prog .pimg")], liveVid=document.querySelector(".prog .pvid"), nameEl=document.getElementById("progName");
     scenes.addEventListener("click",e=>{ const btn=e.target.closest(".pscene"); if(!btn) return;
       scenes.querySelectorAll(".pscene").forEach(x=>x.classList.toggle("on",x===btn));
-      imgs.forEach(im=>{ im.style.opacity="0"; });
+      imgs.forEach(im=>{ im.style.opacity="0"; }); if(liveVid) liveVid.style.opacity="0";
       setTimeout(()=>{ imgs.forEach(im=>{ im.src=btn.dataset.src; im.style.opacity="1"; });
+        if(liveVid && btn.dataset.vid){ liveVid.src=btn.dataset.vid; liveVid.load(); liveVid.style.opacity="1"; liveVid.play().catch(()=>{}); }
         if(nameEl) nameEl.textContent=btn.dataset.name; }, 200);
     });
   }
