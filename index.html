@@ -122,9 +122,6 @@
   .plist li{color:var(--mut);font-size:15px;line-height:1.45;padding-left:22px;position:relative}
   .plist li::before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--cy)}
   .spec{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--mut);border-top:1px solid var(--line);padding-top:16px;margin-top:6px}
-  .price{display:inline-flex;align-items:baseline;gap:16px;border:1px solid rgba(63,231,255,.35);border-radius:10px;padding:14px 22px;margin-top:24px}
-  .price .l{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--mut)}
-  .price .a{font-size:26px;font-weight:700;color:var(--cy)}
 
   /* displays pair */
   .pair{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:44px}
@@ -194,14 +191,6 @@
   .scope .in li::before{content:"+";position:absolute;left:0;top:0;color:var(--cy);font-family:var(--mono)}
   .scope .out li::before{content:"·";position:absolute;left:0;top:0;color:var(--amb);font-family:var(--mono);font-weight:700}
 
-  /* investment table */
-  .rows{margin-top:48px;border-top:1px solid var(--line)}
-  .row{display:grid;grid-template-columns:1.1fr 1.6fr auto;gap:24px;align-items:center;padding:26px 6px;border-bottom:1px solid var(--line);transition:background .4s}
-  .row:hover{background:rgba(63,231,255,.03)}
-  .row .nm{font-size:clamp(18px,2vw,22px);font-weight:600;letter-spacing:-.01em}
-  .row .ds{color:var(--mut);font-size:14.5px}
-  .row .pr{font-size:clamp(20px,2.2vw,26px);font-weight:700;color:var(--cy);text-align:right;white-space:nowrap}
-  @media(max-width:720px){.row{grid-template-columns:1fr auto;gap:6px 18px} .row .ds{grid-column:1/-1;order:3}}
   .fine{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--mut);margin-top:24px}
 
   /* timeline */
@@ -371,7 +360,6 @@
               <li>Applied across visuals, content, landing page and shareables</li>
             </ul>
             <div class="spec">930×2174 @60fps · 2518×2518 @30fps · 3K NITS</div>
-            <div class="price"><span class="l">HOLOXP BOOTH · price varies</span><span class="a">$120,000</span></div>
           </div>
         </div>
 
@@ -471,7 +459,6 @@
               <li>Motion depth, atmosphere and a surreal, premium tone</li>
             </ul>
             <div class="spec">CUSTOM SCALE · UP TO 200-FAN DISPLAYS · 3K NITS</div>
-            <div class="price"><span class="l">SIGNATURE XR ACTIVATION</span><span class="a">On request</span></div>
           </div>
         </div>
       </div>
@@ -502,15 +489,9 @@
     <section id="investment" data-sec="investment" data-idx="06 · INVESTMENT">
       <div class="wrap">
         <div class="idx" data-el>Investment</div>
-        <h2 data-el>Investment</h2>
-        <p class="sub" data-el>Indicative pricing per activation. Final investment varies with scope, scale and content complexity.</p>
-        <div class="rows">
-          <div class="row" data-el><div class="nm">HoloXP Booth</div><div class="ds">Option 01 · holographic twin activation</div><div class="pr">$120,000</div></div>
-          <div class="row" data-el><div class="nm">Premiere L12</div><div class="ds">Option 01 · rollable holographic display</div><div class="pr">$320,000</div></div>
-          <div class="row" data-el><div class="nm">Omega Wall L15</div><div class="ds">Option 01 · large-format holographic wall</div><div class="pr">$300,000</div></div>
-          <div class="row" data-el><div class="nm">Signature XR Activation</div><div class="ds">Option 03 · fully bespoke cinematic build</div><div class="pr">On request</div></div>
-        </div>
-        <p class="fine" data-el>Prices vary per project. Scope changes change the price, we will always say so up front.</p>
+        <h2 data-el>Scoped to your <span class="cy">activation</span></h2>
+        <p class="lead" data-el>No two activations are the same, so we do not price from a menu. Once we align on a direction, we scope the build around your brand, venue, audience and ambition, then hand you a single, itemised proposal before anything begins.</p>
+        <p class="sub" data-el>What shapes it: the option you choose, the scale of the displays, the content complexity and the length of the run. You always see exactly what is included, and any change is agreed up front.</p>
       </div>
     </section>
 
