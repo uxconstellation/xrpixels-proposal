@@ -231,7 +231,7 @@
 
   <header class="top">
     <span class="wm">XR&nbsp;PIXELS</span>
-    <span class="rt" id="topidx">PROPOSAL · 2026</span>
+    <span class="rt" id="topidx">PROPOSAL · 2027</span>
   </header>
 
   <nav class="rail" id="rail" aria-label="Section navigation">
@@ -248,7 +248,7 @@
 
   <main>
     <!-- HERO -->
-    <section id="hero" data-sec="hero" data-idx="PROPOSAL · 2026">
+    <section id="hero" data-sec="hero" data-idx="PROPOSAL · 2027">
       <div class="wrap">
         <div class="idx" data-el>Omnichannel · 3D Advertising</div>
         <h1 data-el>Crafting Worlds<br>Beyond the <span class="cy">Screen</span></h1>
@@ -526,7 +526,7 @@
   </main>
 
   <footer>
-    <span>© 2026 XR PIXELS · ALL RIGHTS RESERVED</span>
+    <span>© 2027 XR PIXELS · ALL RIGHTS RESERVED</span>
     <span>OMNICHANNEL · 3D ADVERTISING</span>
   </footer>
 
@@ -563,7 +563,7 @@
     // active section = the one whose middle is nearest viewport centre
     const mid=scrollY+innerHeight/2; let best=sections[0], bd=1e9;
     for(const s of sections){ const c=s.offsetTop+s.offsetHeight/2, d=Math.abs(c-mid); if(d<bd){bd=d;best=s;} }
-    topidx.textContent = best.dataset.idx || "PROPOSAL · 2026";
+    topidx.textContent = best.dataset.idx || "PROPOSAL · 2027";
     const id=best.id;
     railLinks.forEach(a=>a.classList.toggle("on", a.dataset.sec===id));
   }
